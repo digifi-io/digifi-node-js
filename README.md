@@ -209,6 +209,8 @@ Here the list of `API Services` that DigiFi Node JS Library provides:
   - `validateToken(accountAccessToken: string)` - validates access token for [intermediary](https://docs.digifi.io/reference/put-intermediaries-sessions-token-status) account.
   - `logout(accountAccessToken: string)` - kills session associated with [intermediary](https://docs.digifi.io/reference/delete-intermediaries-sessions) account by `accountAccessToken`.
   - `resignAccessToken(accountRefreshToken: string)` - resign access token for [intermediary](https://docs.digifi.io/reference/post-intermediaries-sessions) account by `accountRefreshToken`. 
+- `new DigifiApi.permissionGroups(...)` - api for permission groups management.
+  - `findById(id: string)` - [finds permission group](https://docs.digifi.io/reference/get-permission-groups-id) by `id`.
 - `new DigifiApi.users(...)` - api for users management.
   - `find(params: object)` - [finds organization users](https://docs.digifi.io/reference/post-applications-id-team-members) by `params` object.
 - `new DigifiApi.variables(...)` - api for variables management.
@@ -311,6 +313,7 @@ Here the list of `API Services` that DigiFi Node JS Library provides:
   - `list(params: object)` - [lists tasks](https://docs.digifi.io/reference/get-tasks) by `params` object.
   - `findById(id: string)` - [finds task](https://docs.digifi.io/reference/get-tasks-id) by `id`.
   - `create(params: object)` - [creates task](https://docs.digifi.io/reference/post-tasks) by `params` object.
+  - `createFromTemplate(params: object)` - [creates task from template](https://docs.digifi.io/reference/post-tasks-from-template) by `params` object.
   - `update(id: string, params: object)` - [updates task](https://docs.digifi.io/reference/put-tasks-id) by `id` and `params` object.
   - `delete(id: string)` - [deletes task](https://docs.digifi.io/reference/delete-tasks-id) by `id`.
   - `bulkCreate(params: object)` - [creates many tasks](https://docs.digifi.io/reference/post-tasks-batch) by `params` object.
