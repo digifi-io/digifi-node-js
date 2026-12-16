@@ -9,10 +9,14 @@
 * Introduced `BorrowerPortalConsentType`, `BorrowerPortalConsentChangeSource` types and `BorrowerPortalConsentChange`, `ChangeBorrowerPortalConsentsParams` interfaces.
 * Added new `changePortalConsents` method to the `BorrowersApi` interface. It changes borrower consents on behalf of the borrower and works only with the borrower portal API key.
 
-## 8.3.0 - 
+## 8.3.0 - 2026-10-28
 * Added `applicantPortalAlternateStatusName` (optional `string`) and `intermediaryPortalAlternateStatusName` (optional `string`) to the `Application` and `ApplicationStatus` interfaces.
 * Deprecated `statusDisplayType` in the `IBaseStandardPortalConfig`.
 * Deprecated `StandardPortalStatusDisplayType` enum.
+
+## 8.2.0 - 2026-10-22
+* Introduced `PermissionGroups API`.
+* Added new `findById` method to the `PermissionGroupsApi` interface.
 
 ## 8.1.0 - 2026-08-24
 * Added new `createFromTemplate` method to the `TasksApi` interface.
