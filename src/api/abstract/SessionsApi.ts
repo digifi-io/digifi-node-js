@@ -3,6 +3,13 @@ import { Headers } from 'node-fetch';
 import { AuthResponseParams } from '../../types';
 import AuthApi, { AuthReference } from '../base/AuthApi';
 
+export interface SessionStatus {
+  /** `true` until the phone is verified in this session. */
+  isMfaIncomplete?: true;
+  /** `true` until the email of the account is verified. */
+  isEmailNotVerified?: true;
+}
+
 export interface SessionsApi {
   createSession(
     email: string,
@@ -14,7 +21,7 @@ export interface SessionsApi {
     refreshTokenExpirationTimeMinutes?: number,
   ): Promise<AuthResponseParams>;
   sendPhoneVerificationCode(phone: string): Promise<AuthResponseParams>;
-  validateToken(accountAccessToken: string): Promise<void>;
+  validateToken(accountAccessToken: string): Promise<SessionStatus>;
   logout(accountAccessToken: string): Promise<void>;
   resignAccessToken(accountRefreshToken: string): Promise<AuthResponseParams>;
 }
@@ -52,7 +59,7 @@ export abstract class SessionsRestApi extends AuthApi implements SessionsApi {
     return this.makeAuthCall(`${this.path}/${phone}`, 'POST');
   }
 
-  public validateToken(accountAccessToken: string): Promise<void> {
+  public validateToken(accountAccessToken: string): Promise<SessionStatus> {
     return this.makeAuthCall(`${this.path}/token-status`, 'PUT', undefined, {
       headers: new Headers({
         accountAccessToken,

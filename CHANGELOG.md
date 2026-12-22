@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.5.0 - 
+* Introduced `SessionStatus` interface.
+* `validateToken` method of the `SessionsApi` interface now returns `SessionStatus` (`isMfaIncomplete` and `isEmailNotVerified`) instead of `void`.
+
 ## 8.2.0 - 2026-10-22
 * Introduced `PermissionGroups API`.
 * Added new `findById` method to the `PermissionGroupsApi` interface.

@@ -172,7 +172,7 @@ Here the list of `API Services` that DigiFi Node JS Library provides:
   - `createSession(email: string, password: string, refreshTokenExpirationTimeMinutes?: number)` - creates session for [borrower](https://docs.digifi.io/reference/post-borrowers-sessions) account.
   - `createSessionWithPhoneVerificationCode(phoneVerificationCode: string, refreshTokenExpirationTimeMinutes?: number)` - creates session for [borrower](https://docs.digifi.io/reference/post-borrowers-sessions) account by `phoneVerificationCode`.
   - `sendPhoneVerificationCode(phone: string)` - sends phone verification code for [borrower](https://docs.digifi.io/reference/post-borrowers-sessions-phone) account by `phone`.
-  - `validateToken(accountAccessToken: string)` - validates access token for [borrower](https://docs.digifi.io/reference/put-borrowers-sessions-token-status) account.
+  - `validateToken(accountAccessToken: string)` - validates access token for [borrower](https://docs.digifi.io/reference/put-borrowers-sessions-token-status) account and returns whether the phone (`isMfaIncomplete`) and the email (`isEmailNotVerified`) are still to be verified.
   - `logout(accountAccessToken: string)` - kills session associated with [borrower](https://docs.digifi.io/reference/delete-borrowers-sessions) account by `accountAccessToken`.
   - `resignAccessToken(accountRefreshToken: string)` - resign access token for [borrower](https://docs.digifi.io/reference/post-borrowers-sessions) account by `accountRefreshToken`.
 - `new DigifiApi.intermediaryAccounts(...)` - api for intermediary accounts.
@@ -206,7 +206,7 @@ Here the list of `API Services` that DigiFi Node JS Library provides:
   - `createSession(email: string, password: string, refreshTokenExpirationTimeMinutes?: number)` - creates session for [intermediary](https://docs.digifi.io/reference/post-intermediaries-sessions) account.
   - `createSessionWithPhoneVerificationCode(phoneVerificationCode: string, refreshTokenExpirationTimeMinutes?: number)` - creates session for [intermediary](https://docs.digifi.io/reference/post-intermediaries-sessions) account by `phoneVerificationCode`.
   - `sendPhoneVerificationCode(phone: string)` - sends phone verification code for [intermediary](https://docs.digifi.io/reference/post-intermediaries-sessions-phone)  account by `phone`.
-  - `validateToken(accountAccessToken: string)` - validates access token for [intermediary](https://docs.digifi.io/reference/put-intermediaries-sessions-token-status) account.
+  - `validateToken(accountAccessToken: string)` - validates access token for [intermediary](https://docs.digifi.io/reference/put-intermediaries-sessions-token-status) account and returns whether the phone (`isMfaIncomplete`) and the email (`isEmailNotVerified`) are still to be verified.
   - `logout(accountAccessToken: string)` - kills session associated with [intermediary](https://docs.digifi.io/reference/delete-intermediaries-sessions) account by `accountAccessToken`.
   - `resignAccessToken(accountRefreshToken: string)` - resign access token for [intermediary](https://docs.digifi.io/reference/post-intermediaries-sessions) account by `accountRefreshToken`. 
 - `new DigifiApi.permissionGroups(...)` - api for permission groups management.
