@@ -4,6 +4,20 @@
 * Introduced `SessionStatus` interface.
 * `validateToken` method of the `SessionsApi` interface now returns `SessionStatus` (`isMfaIncomplete` and `isEmailNotVerified`) instead of `void`.
 
+## 8.4.0 - 2026-12-22
+* Introduced `BorrowerConsentType` enum and `BorrowerConsents`, `BorrowerConsentChange`, `ChangeBorrowerConsentsParams` interfaces.
+* Added `consents` (required `BorrowerConsents`) to the `Borrower` interface.
+* Added new `changeConsents` method to the `BorrowersApi` interface. Every opt-in is recorded in the consent history of the borrower, even for an already active consent.
+* Introduced `BorrowerConsentChangeType`, `BorrowerConsentChangeSource`, `BorrowerConsentHistorySortField` enums and `BorrowerConsentHistoryRecord`, `GetBorrowerConsentHistoryParams` interfaces.
+* Added new `getConsentHistory` method to the `BorrowersApi` interface.
+* Introduced `BorrowerPortalConsentType`, `BorrowerPortalConsentChangeSource` types and `BorrowerPortalConsentChange`, `ChangeBorrowerPortalConsentsParams` interfaces.
+* Added new `changePortalConsents` method to the `BorrowersApi` interface. It changes borrower consents on behalf of the borrower and works only with the borrower portal API key.
+
+## 8.3.0 - 2026-10-28
+* Added `applicantPortalAlternateStatusName` (optional `string`) and `intermediaryPortalAlternateStatusName` (optional `string`) to the `Application` and `ApplicationStatus` interfaces.
+* Deprecated `statusDisplayType` in the `IBaseStandardPortalConfig`.
+* Deprecated `StandardPortalStatusDisplayType` enum.
+
 ## 8.2.0 - 2026-10-22
 * Introduced `PermissionGroups API`.
 * Added new `findById` method to the `PermissionGroupsApi` interface.
