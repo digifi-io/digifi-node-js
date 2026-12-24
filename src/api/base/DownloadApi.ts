@@ -1,5 +1,6 @@
 import { IApiClient } from '../../clients';
 import { Headers } from 'node-fetch';
+import getFilenameFromContentDisposition from '../../utils/getFilenameFromContentDisposition';
 
 export interface DownloadResponse {
   file: ArrayBuffer;
@@ -7,8 +8,6 @@ export interface DownloadResponse {
 }
 
 export default abstract class DownloadApi {
-  private fileNameFromHeadersPattern = /filename="([^"]+)"/;
-
   protected constructor(
     private apiClient: IApiClient,
   ) {}
@@ -20,7 +19,7 @@ export default abstract class DownloadApi {
 
     const response = await this.apiClient.makeCall<Response>(path, 'GET', undefined, { headers });
 
-    const [, filename] = response.headers.get('content-disposition')?.match(this.fileNameFromHeadersPattern) || [];
+    const filename = getFilenameFromContentDisposition(response.headers.get('content-disposition')) ?? '';
 
     return { file: await response.arrayBuffer(), filename };
   }
